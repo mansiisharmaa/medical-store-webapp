@@ -184,8 +184,14 @@ class _SupplierCard extends StatelessWidget {
                   spacing: 6,
                   runSpacing: 6,
                   children: [
-                    Pill('${medicines.length} medicines', color: AppColors.teal),
-                    Pill('${purchases.length} purchases', color: AppColors.info),
+                    Pill(
+                      countOf(medicines.length, 'medicine', 'medicines'),
+                      color: AppColors.teal,
+                    ),
+                    Pill(
+                      countOf(purchases.length, 'purchase', 'purchases'),
+                      color: AppColors.info,
+                    ),
                     if (bought > 0) Pill(money(bought), color: AppColors.ok),
                   ],
                 ),

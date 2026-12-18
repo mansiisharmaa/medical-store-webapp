@@ -61,7 +61,7 @@ class DashboardScreen extends StatelessWidget {
                   StatCard(
                     label: "Today's sales",
                     value: money(todayTotal.total),
-                    note: '${todayTotal.bills} bills so far',
+                    note: '${countOf(todayTotal.bills, 'bill', 'bills')} so far',
                     icon: Icons.payments_outlined,
                     color: AppColors.teal,
                     onTap: () => onNavigate(3),
@@ -69,7 +69,7 @@ class DashboardScreen extends StatelessWidget {
                   StatCard(
                     label: 'Sales, last 30 days',
                     value: money(total30),
-                    note: '${last30.length} bills',
+                    note: countOf(last30.length, 'bill', 'bills'),
                     icon: Icons.trending_up,
                     color: AppColors.info,
                     onTap: () => onNavigate(3),

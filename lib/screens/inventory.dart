@@ -191,12 +191,10 @@ class _InventoryScreenState extends State<InventoryScreen> {
                     for (final entry in filters.entries)
                       Padding(
                         padding: const EdgeInsets.only(right: 8),
-                        child: ChoiceChip(
-                          label: Text('${entry.value} · ${count(entry.key)}'),
+                        child: FilterPill(
+                          label: '${entry.value}  ${count(entry.key)}',
                           selected: _filter == entry.key,
-                          showCheckmark: false,
-                          onSelected: (selected) =>
-                              setState(() => _filter = entry.key),
+                          onTap: () => setState(() => _filter = entry.key),
                         ),
                       ),
                   ],
