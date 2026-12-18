@@ -45,7 +45,7 @@ class _SalesScreenState extends State<SalesScreen> {
 
         return PageFrame(
           title: 'Sales',
-          subtitle: '${all.length} bills on record',
+          subtitle: '${countOf(all.length, 'bill', 'bills')} on record',
           child: CustomScrollView(
             slivers: [
               SliverToBoxAdapter(
@@ -163,7 +163,7 @@ class _SaleTile extends StatelessWidget {
                   style: TextStyle(fontSize: 12.5, color: mutedColor(context)),
                 ),
                 Text(
-                  '${fmtDateTime(sale.date)} · ${sale.units} units',
+                  '${fmtDateTime(sale.date)} · ${countOf(sale.units, 'unit', 'units')}',
                   style: TextStyle(fontSize: 12.5, color: mutedColor(context)),
                 ),
               ],

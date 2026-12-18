@@ -90,7 +90,7 @@ class _PurchaseTile extends StatelessWidget {
                   style: muted,
                 ),
                 Text(
-                  '${fmtDate(purchase.date)} · ${purchase.items.length} medicines · ${purchase.units} units',
+                  '${fmtDate(purchase.date)} · ${countOf(purchase.items.length, 'medicine', 'medicines')} · ${countOf(purchase.units, 'unit', 'units')}',
                   style: muted,
                 ),
               ],

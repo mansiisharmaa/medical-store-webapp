@@ -260,7 +260,7 @@ class _SupplierDetails extends StatelessWidget {
                   children: [
                     Expanded(
                       child: Text(
-                        '${p.invoiceNo} · ${fmtDate(p.date)} · ${p.units} units',
+                        '${p.invoiceNo} · ${fmtDate(p.date)} · ${countOf(p.units, 'unit', 'units')}',
                       ),
                     ),
                     Text(

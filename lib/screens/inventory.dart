@@ -86,7 +86,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
       context,
       title: 'Delete ${m.name}?',
       message:
-          'This removes the medicine and its ${m.quantity} units from the inventory. Past bills keep their lines.',
+          'This removes the medicine and its ${countOf(m.quantity, 'unit', 'units')} from the inventory. Past bills keep their lines.',
       confirmLabel: 'Delete',
     );
     if (!ok || !mounted) return;
@@ -125,7 +125,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
         return PageFrame(
           title: 'Inventory',
           subtitle:
-              '${store.medicines.length} medicines in ${store.categories.length} categories',
+              '${countOf(store.medicines.length, 'medicine', 'medicines')} in ${countOf(store.categories.length, 'category', 'categories')}',
           actions: [
             FilledButton.icon(
               onPressed: () => showMedicineForm(context),

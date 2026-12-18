@@ -124,7 +124,7 @@ class DashboardScreen extends StatelessWidget {
                         labels: [for (final d in daily) fmtDayMonth(d.day)],
                         tooltips: [
                           for (final d in daily)
-                            '${fmtDayMonth(d.day)}: ${money(d.total)} from ${d.bills} bills',
+                            '${fmtDayMonth(d.day)}: ${money(d.total)} from ${countOf(d.bills, 'bill', 'bills')}',
                         ],
                       ),
                     ],
@@ -182,7 +182,7 @@ class DashboardScreen extends StatelessWidget {
                         _RankRow(
                           rank: i + 1,
                           name: top[i].name,
-                          detail: '${top[i].units} units',
+                          detail: countOf(top[i].units, 'unit', 'units'),
                           amount: money(top[i].revenue),
                         ),
                     ],
@@ -478,7 +478,7 @@ class _RecentSaleRow extends StatelessWidget {
                     style: const TextStyle(fontWeight: FontWeight.w600),
                   ),
                   Text(
-                    '${fmtDateTime(sale.date)} · ${sale.units} units · ${sale.payment}',
+                    '${fmtDateTime(sale.date)} · ${countOf(sale.units, 'unit', 'units')} · ${sale.payment}',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(fontSize: 12, color: mutedColor(context)),

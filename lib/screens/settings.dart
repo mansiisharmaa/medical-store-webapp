@@ -145,7 +145,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                               runSpacing: 8,
                               children: [
                                 Pill(
-                                  '${store.medicines.length} medicines',
+                                  countOf(store.medicines.length, 'medicine', 'medicines'),
                                   color: AppColors.teal,
                                 ),
                                 Pill(

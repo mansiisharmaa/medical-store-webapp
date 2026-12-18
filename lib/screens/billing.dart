@@ -295,7 +295,7 @@ class _BillingScreenState extends State<BillingScreen> {
             'Current bill',
             note: _cart.isEmpty
                 ? 'Nothing added yet'
-                : '${_cart.length} medicines · $units units',
+                : '${countOf(_cart.length, 'medicine', 'medicines')} · ${countOf(units, 'unit', 'units')}',
             trailing: _cart.isEmpty
                 ? null
                 : TextButton(
