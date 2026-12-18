@@ -6,6 +6,22 @@ A pharmacy counter app that runs in the browser: inventory with stock and expiry
 
 This is the web version of my earlier [Medical Store Inventory](https://github.com/mansiisharmaa/Medical-Store-App) Android app, rebuilt with a new interface and a larger data model.
 
+## Screenshots
+
+| Dashboard | Inventory |
+| --- | --- |
+| ![Dashboard with sales figures, a 14-day chart and stock alerts](screenshots/dashboard.jpg) | ![Inventory table with search, category and status filters](screenshots/inventory.jpg) |
+
+| New sale | Invoice |
+| --- | --- |
+| ![Billing screen with a medicine list and the current bill](screenshots/new-sale.jpg) | ![Invoice with items, discount and total](screenshots/invoice.jpg) |
+
+| Suppliers | Dark mode |
+| --- | --- |
+| ![Supplier cards with contact details and purchase totals](screenshots/suppliers.jpg) | ![Dashboard in dark mode](screenshots/dashboard-dark.jpg) |
+
+Captured from the live demo with the sample data.
+
 ## What it does
 
 | Area | Details |
