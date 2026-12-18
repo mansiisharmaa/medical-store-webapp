@@ -4,6 +4,11 @@ import '../app_state.dart';
 import '../data/store.dart';
 import 'common.dart';
 
+/// The public demo account. It is fictional and exists so visitors can try
+/// the app; it is also listed in the README.
+const String demoEmail = 'pharmacist.demo@example.com';
+const String demoPassword = 'password';
+
 /// Asks for a staff email and password. Returns true once signed in.
 Future<bool> showSignIn(BuildContext context) async {
   final ok = await showDialog<bool>(
@@ -31,6 +36,14 @@ class _SignInDialogState extends State<_SignInDialog> {
     _email.dispose();
     _password.dispose();
     super.dispose();
+  }
+
+  void _useDemo() {
+    setState(() {
+      _email.text = demoEmail;
+      _password.text = demoPassword;
+      _error = null;
+    });
   }
 
   Future<void> _submit() async {
@@ -74,6 +87,39 @@ class _SignInDialogState extends State<_SignInDialog> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          Container(
+            padding: const EdgeInsets.fromLTRB(12, 10, 8, 10),
+            decoration: BoxDecoration(
+              color: scheme.primary.withValues(alpha: 0.08),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Demo login',
+                        style: TextStyle(
+                          fontWeight: FontWeight.w700,
+                          color: scheme.primary,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      const SelectableText('Login ID: $demoEmail'),
+                      const SelectableText('Password: $demoPassword'),
+                    ],
+                  ),
+                ),
+                TextButton(
+                  onPressed: _busy ? null : _useDemo,
+                  child: const Text('Use it'),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 14),
           TextField(
             controller: _email,
             autofocus: true,
