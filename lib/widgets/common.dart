@@ -19,6 +19,9 @@ String fmtDateTime(DateTime d) => _dateTime.format(d);
 String fmtDayMonth(DateTime d) => _dayMonth.format(d);
 String fmtLongDate(DateTime d) => _weekday.format(d);
 
+/// "1 bill", "2 bills".
+String countOf(int n, String one, String many) => '$n ${n == 1 ? one : many}';
+
 // ----------------------------------------------------------------- colors
 
 class AppColors {
@@ -183,6 +186,54 @@ class Pill extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// A selectable filter in a row of filters.
+class FilterPill extends StatelessWidget {
+  const FilterPill({
+    super.key,
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Material(
+      color: selected
+          ? scheme.primary.withValues(alpha: 0.14)
+          : scheme.surface,
+      clipBehavior: Clip.antiAlias,
+      shape: StadiumBorder(
+        side: BorderSide(
+          color: selected
+              ? scheme.primary.withValues(alpha: 0.55)
+              : scheme.outlineVariant,
+        ),
+      ),
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+          child: Text(
+            label,
+            maxLines: 1,
+            softWrap: false,
+            style: TextStyle(
+              fontSize: 13,
+              fontWeight: FontWeight.w600,
+              color: selected ? scheme.primary : scheme.onSurfaceVariant,
+            ),
+          ),
+        ),
       ),
     );
   }
