@@ -1,5 +1,5 @@
-// Plain data classes for the store. Everything serialises to JSON so the
-// whole state can be kept in the browser's local storage.
+// Plain data classes for the store. Everything serialises to JSON, which is
+// how each record is kept in the shared Firestore database.
 
 /// Whole days from [from] to [to], ignoring the time of day.
 int daysBetween(DateTime from, DateTime to) {
@@ -12,6 +12,8 @@ bool sameDay(DateTime a, DateTime b) =>
     a.year == b.year && a.month == b.month && a.day == b.day;
 
 double _toDouble(dynamic v) => (v as num).toDouble();
+
+int _toInt(dynamic v) => (v as num).toInt();
 
 class Medicine {
   Medicine({
@@ -56,17 +58,17 @@ class Medicine {
 
   factory Medicine.fromJson(Map<String, dynamic> j) {
     return Medicine(
-      id: j['id'] as int,
+      id: _toInt(j['id']),
       name: j['name'] as String,
       category: j['category'] as String,
       form: j['form'] as String,
       pack: j['pack'] as String,
       manufacturer: j['manufacturer'] as String,
-      supplierId: j['supplierId'] as int?,
+      supplierId: (j['supplierId'] as num?)?.toInt(),
       batch: j['batch'] as String,
       expiry: DateTime.parse(j['expiry'] as String),
-      quantity: j['quantity'] as int,
-      reorderLevel: j['reorderLevel'] as int,
+      quantity: _toInt(j['quantity']),
+      reorderLevel: _toInt(j['reorderLevel']),
       purchasePrice: _toDouble(j['purchasePrice']),
       mrp: _toDouble(j['mrp']),
       rack: j['rack'] as String,
@@ -114,7 +116,7 @@ class Supplier {
 
   factory Supplier.fromJson(Map<String, dynamic> j) {
     return Supplier(
-      id: j['id'] as int,
+      id: _toInt(j['id']),
       name: j['name'] as String,
       agency: j['agency'] as String,
       city: j['city'] as String,
@@ -153,9 +155,9 @@ class LineItem {
 
   factory LineItem.fromJson(Map<String, dynamic> j) {
     return LineItem(
-      medicineId: j['medicineId'] as int,
+      medicineId: _toInt(j['medicineId']),
       name: j['name'] as String,
-      quantity: j['quantity'] as int,
+      quantity: _toInt(j['quantity']),
       price: _toDouble(j['price']),
     );
   }
@@ -172,7 +174,7 @@ class LineItem {
 
 List<LineItem> _items(dynamic list) {
   return (list as List)
-      .map((e) => LineItem.fromJson(e as Map<String, dynamic>))
+      .map((e) => LineItem.fromJson(Map<String, dynamic>.from(e as Map)))
       .toList();
 }
 
@@ -201,7 +203,7 @@ class Sale {
 
   factory Sale.fromJson(Map<String, dynamic> j) {
     return Sale(
-      id: j['id'] as int,
+      id: _toInt(j['id']),
       date: DateTime.parse(j['date'] as String),
       customer: j['customer'] as String,
       payment: j['payment'] as String,
@@ -242,9 +244,9 @@ class Purchase {
 
   factory Purchase.fromJson(Map<String, dynamic> j) {
     return Purchase(
-      id: j['id'] as int,
+      id: _toInt(j['id']),
       date: DateTime.parse(j['date'] as String),
-      supplierId: j['supplierId'] as int,
+      supplierId: _toInt(j['supplierId']),
       invoiceNo: j['invoiceNo'] as String,
       items: _items(j['items']),
     );
