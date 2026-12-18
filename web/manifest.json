@@ -1,0 +1,12 @@
+{
+  "name": "MediStore",
+  "short_name": "MediStore",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#F2F6F5",
+  "theme_color": "#0F766E",
+  "description": "Pharmacy inventory, billing and supplier web app. Demo data, saved in your browser.",
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

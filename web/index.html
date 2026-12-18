@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="MediStore: a pharmacy inventory, billing and supplier web app built with Flutter. Demo data, saved in your browser.">
+  <meta name="theme-color" content="#0F766E">
+  <title>MediStore</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <style>
+    html, body { height: 100%; margin: 0; background: #F2F6F5; }
+    #boot { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; font: 500 15px system-ui, sans-serif; color: #3f4947; }
+    #boot svg { width: 56px; height: 56px; }
+    flutter-view ~ #boot, body:has(flutter-view) #boot { display: none; }
+  </style>
+</head>
+<body>
+  <div id="boot">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0F766E"/><path d="M27 16h10v11h11v10H37v11H27V37H16V27h11z" fill="#fff"/></svg>
+    <span>Loading MediStore…</span>
+  </div>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
