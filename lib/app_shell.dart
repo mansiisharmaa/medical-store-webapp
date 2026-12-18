@@ -260,6 +260,11 @@ class _AccountBox extends StatelessWidget {
               const SizedBox(height: 4),
               Text('Live data, shared by the web and Android apps.',
                   style: small),
+              if (email == null) ...[
+                const SizedBox(height: 4),
+                Text('Demo login: $demoEmail, password: $demoPassword',
+                    style: small),
+              ],
               const SizedBox(height: 8),
               if (email == null)
                 FilledButton.tonal(
