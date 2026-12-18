@@ -6,6 +6,16 @@ This repository publishes the web version of [Medical Store Inventory](https://g
 
 **Main project and Android app:** [mansiisharmaa/Medical-Store-App](https://github.com/mansiisharmaa/Medical-Store-App)
 
+## Sign in
+
+Anyone can open the demo and look around. To make a sale, record a purchase or edit a medicine, press **Staff sign-in** and use the demo staff account:
+
+| Email | Password |
+| --- | --- |
+| `pharmacist.demo@example.com` | `G48OfJINdNOFSOjX` |
+
+This is a fictional account for the demo only. Changes are shared with everyone using the demo and the Android app; **Settings → Reset demo data** puts the sample data back.
+
 ## Screenshots
 
 | Dashboard | Inventory |
