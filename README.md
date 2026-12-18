@@ -1,10 +1,10 @@
-# MediStore — Medical Store web app
+# Medical Store Inventory — live demo
 
-A pharmacy counter app that runs in the browser: inventory with stock and expiry alerts, billing with printable invoices, supplier purchases, and sales figures. Built with Flutter for the web.
+This is the live web demo of [Medical Store Inventory](https://github.com/mansiisharmaa/Medical-Store-App), my Flutter pharmacy app. It runs in the browser so the app can be tried without installing it: inventory with stock and expiry alerts, billing with printable invoices, supplier purchases, and sales figures.
 
 **Live demo:** https://mansiisharmaa.github.io/medical-store-webapp/
 
-This is the web version of my earlier [Medical Store Inventory](https://github.com/mansiisharmaa/Medical-Store-App) Android app, rebuilt with a new interface and a larger data model.
+**Main project and Android source:** [mansiisharmaa/Medical-Store-App](https://github.com/mansiisharmaa/Medical-Store-App)
 
 ## Screenshots
 
