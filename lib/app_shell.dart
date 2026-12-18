@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'app_state.dart';
 import 'screens/billing.dart';
 import 'screens/dashboard.dart';
 import 'screens/inventory.dart';
@@ -8,6 +9,7 @@ import 'screens/sales.dart';
 import 'screens/settings.dart';
 import 'screens/suppliers.dart';
 import 'widgets/common.dart';
+import 'widgets/sign_in.dart';
 
 class NavItem {
   const NavItem(this.label, this.icon, this.selectedIcon);
@@ -35,6 +37,25 @@ class AppShell extends StatefulWidget {
 
 class _AppShellState extends State<AppShell> {
   int _index = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    store.problem.addListener(_showProblem);
+  }
+
+  @override
+  void dispose() {
+    store.problem.removeListener(_showProblem);
+    super.dispose();
+  }
+
+  void _showProblem() {
+    final message = store.problem.value;
+    if (message == null || !mounted) return;
+    store.problem.value = null;
+    showSnack(context, message);
+  }
 
   void _go(int index) {
     if (index == _index) return;
@@ -183,33 +204,77 @@ class _Sidebar extends StatelessWidget {
                 ],
               ),
             ),
-            Padding(
-              padding: const EdgeInsets.all(16),
-              child: Container(
-                padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
-                  color: scheme.primary.withValues(alpha: 0.08),
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Icon(Icons.lock_outline, size: 16, color: scheme.primary),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: Text(
-                        'Demo data. Your changes are saved only in this browser.',
-                        style: theme.textTheme.bodySmall
-                            ?.copyWith(color: mutedColor(context)),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
+            const Padding(
+              padding: EdgeInsets.all(16),
+              child: _AccountBox(),
             ),
           ],
         ),
       ),
+    );
+  }
+}
+
+/// Shows who is signed in, with the button to sign in or out.
+class _AccountBox extends StatelessWidget {
+  const _AccountBox();
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final small =
+        theme.textTheme.bodySmall?.copyWith(color: mutedColor(context));
+    return ListenableBuilder(
+      listenable: store,
+      builder: (context, child) {
+        final email = store.userEmail;
+        return Container(
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            color: scheme.primary.withValues(alpha: 0.08),
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Icon(
+                    email == null ? Icons.visibility_outlined : Icons.badge_outlined,
+                    size: 16,
+                    color: scheme.primary,
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      email == null
+                          ? 'View only. Sign in to make changes.'
+                          : 'Signed in as $email',
+                      style: small,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 4),
+              Text('Live data, shared by the web and Android apps.',
+                  style: small),
+              const SizedBox(height: 8),
+              if (email == null)
+                FilledButton.tonal(
+                  onPressed: () => showSignIn(context),
+                  child: const Text('Staff sign-in'),
+                )
+              else
+                OutlinedButton(
+                  onPressed: () => store.signOut(),
+                  child: const Text('Sign out'),
+                ),
+            ],
+          ),
+        );
+      },
     );
   }
 }
