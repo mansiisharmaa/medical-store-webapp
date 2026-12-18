@@ -8,11 +8,11 @@ This repository publishes the web version of [Medical Store Inventory](https://g
 
 ## Sign in
 
-Anyone can open the demo and look around. To make a sale, record a purchase or edit a medicine, press **Staff sign-in** and use the demo staff account:
+Anyone can open the demo and look around. To make a sale, record a purchase or edit a medicine, press **Staff sign-in** and use the demo staff account (the sign-in box shows it too, with a button that fills it in):
 
-| Email | Password |
+| Login ID | Password |
 | --- | --- |
-| `pharmacist.demo@example.com` | `G48OfJINdNOFSOjX` |
+| `pharmacist.demo@example.com` | `password` |
 
 This is a fictional account for the demo only. Changes are shared with everyone using the demo and the Android app; **Settings → Reset demo data** puts the sample data back.
 
