@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../app_state.dart';
+import '../data/store.dart';
 import '../widgets/common.dart';
 
 class SettingsScreen extends StatefulWidget {
@@ -31,7 +32,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
       showSnack(context, 'The store needs a name.');
       return;
     }
-    store.setStoreName(_name.text);
+    try {
+      store.setStoreName(_name.text);
+    } on StoreException catch (e) {
+      showSnack(context, e.message);
+      return;
+    }
     showSnack(context, 'Store name saved.');
   }
 
@@ -40,15 +46,20 @@ class _SettingsScreenState extends State<SettingsScreen> {
       context,
       title: 'Reset the demo data?',
       message:
-          'Every change made in this browser is thrown away and the 200 sample medicines, suppliers, sales and purchases are loaded again.',
+          'This replaces the shared data for everyone, on the web and on Android, with the 200 sample medicines, suppliers, sales and purchases.',
       confirmLabel: 'Reset',
     );
     if (!ok || !mounted) return;
     setState(() => _resetting = true);
-    await store.resetDemo();
+    String message = 'Demo data loaded again.';
+    try {
+      await store.resetDemo();
+    } on StoreException catch (e) {
+      message = e.message;
+    }
     if (!mounted) return;
     setState(() => _resetting = false);
-    showSnack(context, 'Demo data loaded again.');
+    showSnack(context, message);
   }
 
   @override
@@ -59,7 +70,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         final muted = TextStyle(color: mutedColor(context));
         return PageFrame(
           title: 'Settings',
-          subtitle: 'Store details, appearance and demo data',
+          subtitle: 'Store details, appearance and shared data',
           child: ListView(
             padding: const EdgeInsets.only(bottom: 28),
             children: [
@@ -127,7 +138,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                             const SectionTitle(
                               'Data',
                               note:
-                                  'Everything is kept in this browser. Nothing is sent to a server.',
+                                  'Kept in Firebase and shared live by the web and Android apps.',
                             ),
                             Wrap(
                               spacing: 8,
@@ -183,7 +194,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           children: [
                             const SectionTitle('About'),
                             Text(
-                              'MediStore is a Flutter web app for a pharmacy counter: inventory with expiry and stock alerts, billing with printable invoices, supplier purchases and sales figures.',
+                              'MediStore is a Flutter app for a pharmacy counter, on Android and the web: inventory with expiry and stock alerts, billing with printable invoices, supplier purchases and sales figures.',
                               style: muted,
                             ),
                           ],

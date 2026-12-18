@@ -90,7 +90,12 @@ class _InventoryScreenState extends State<InventoryScreen> {
       confirmLabel: 'Delete',
     );
     if (!ok || !mounted) return;
-    store.deleteMedicine(m.id);
+    try {
+      store.deleteMedicine(m.id);
+    } on StoreException catch (e) {
+      showSnack(context, e.message);
+      return;
+    }
     showSnack(context, '${m.name} deleted.');
   }
 
