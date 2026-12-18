@@ -1,7 +1,7 @@
 name: medical_store
-description: "Medical store web app: inventory, billing, suppliers and purchases, stored in the browser."
+description: "Medical store app for Android and the web: inventory, billing, suppliers and purchases on a shared Firebase database."
 publish_to: 'none'
-version: 1.0.0
+version: 2.0.0+2
 
 environment:
   sdk: ^3.8.0
@@ -10,6 +10,9 @@ dependencies:
   flutter:
     sdk: flutter
   intl: ">=0.19.0 <1.0.0"
+  firebase_core: ^4.15.0
+  firebase_auth: ^6.7.0
+  cloud_firestore: ^6.10.0
   shared_preferences: ^2.3.0
   google_fonts: ^6.2.1
   pdf: ^3.11.3
